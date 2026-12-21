@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.themsfriends.secretsanta",
+      "sha256_cert_fingerprints": ["C4:B9:41:AA:DC:57:B0:5B:0D:43:28:DA:53:B0:58:F2:0C:33:84:B6:75:C6:DE:A8:55:F1:EA:57:6F:00:9B:CD"]
+    }
+  }
+]

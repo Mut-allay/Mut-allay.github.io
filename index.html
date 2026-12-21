@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MMS Secret Santa</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  
+    <meta name="description" content="Start a gift circle with friends or family. Everyone gets a secret buddy and a wishlist." />
+    <meta name="theme-color" content="#881337" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MMS Santa" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <style>html,body{background-color:#fdf9e9}</style>
+    <script>
+      /* If the app really fails to start, show the error on screen instead of a blank page (helps fix phone-only problems).
+         Errors from the browser itself (for example Brave or Safari page translation) or from extensions are ignored,
+         and the message removes itself if the app finishes starting after all. */
+      (function () {
+        var IGNORE = /translation|translate|extension|ResizeObserver|^Script error.?$|Load failed|NetworkError|Failed to fetch/i;
+        var started = function () { var root = document.getElementById('root'); return !!(root && root.children.length); };
+        var timer = null, lastMsg = '';
+        function clear() {
+          var d = document.getElementById('boot-error');
+          if (d && started()) { d.remove(); return true; }
+          return false;
+        }
+        function show(msg) {
+          if (!msg || IGNORE.test(msg)) return;
+          lastMsg = msg;
+          if (timer) return;
+          // Give a slow phone or a slow connection time to finish starting before calling it a failure.
+          timer = setTimeout(function () {
+            timer = null;
+            if (started()) return;
+            var d = document.getElementById('boot-error') || document.createElement('div');
+            d.id = 'boot-error';
+            d.style.cssText = 'position:fixed;inset:0;padding:24px;font:15px/1.4 -apple-system,sans-serif;color:#881337;background:#fdf9e9;overflow:auto;z-index:99999';
+            d.innerHTML = '';
+            var t = document.createElement('p');
+            t.textContent = 'Sorry, the app could not start. Please tap Reload. If this keeps happening, send a screenshot of this screen. Details: ' + lastMsg + ' | ' + navigator.userAgent;
+            var btn = document.createElement('button');
+            btn.textContent = 'Reload';
+            btn.style.cssText = 'margin-top:16px;padding:12px 28px;border:0;border-radius:10px;background:#881337;color:#fffbeb;font:600 16px -apple-system,sans-serif';
+            btn.onclick = function () { location.reload(); };
+            d.appendChild(t); d.appendChild(btn);
+            document.body.appendChild(d);
+            // If the app starts after all, take the message away by itself.
+            var poll = setInterval(function () { if (clear()) clearInterval(poll); }, 500);
+          }, 8000);
+        }
+        window.addEventListener('error', function (e) {
+          var file = e.filename || '';
+          if (file && file.indexOf(location.origin) !== 0) return; // not our code (browser feature or extension)
+          show((e.message || 'error') + ' @ ' + file.split('/').pop() + ':' + e.lineno + ':' + e.colno);
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason;
+          show(String((r && (r.message || r)) || ''));
+        });
+      })();
+      /* iPhone browsers (Safari engine) lack some features the navigation code uses. Fill them in. */
+      if (!window.requestIdleCallback) {
+        window.requestIdleCallback = function (cb) { var s = Date.now(); return setTimeout(function () { cb({ didTimeout: false, timeRemaining: function () { return Math.max(0, 50 - (Date.now() - s)); } }); }, 1); };
+        window.cancelIdleCallback = function (id) { clearTimeout(id); };
+      }
+      if (!Array.prototype.toSpliced) Object.defineProperty(Array.prototype, 'toSpliced', { configurable: true, writable: true, value: function () { var a = this.slice(); a.splice.apply(a, arguments); return a; } });
+      if (!Array.prototype.findLastIndex) Object.defineProperty(Array.prototype, 'findLastIndex', { configurable: true, writable: true, value: function (f, t) { for (var i = this.length - 1; i >= 0; i--) if (f.call(t, this[i], i, this)) return i; return -1; } });
+      if (!Array.prototype.findLast) Object.defineProperty(Array.prototype, 'findLast', { configurable: true, writable: true, value: function (f, t) { var i = this.findLastIndex(f, t); return i < 0 ? undefined : this[i]; } });
+    </script>
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-b6df207378fad70f7d5676de945fdb11.js" defer></script><script src="/_expo/static/js/web/__common-5e21e13217a2afe31f48370eabb33b9a.js" defer></script><script src="/_expo/static/js/web/entry-6716ea5e19dac3cc0b30486dee5e839b.js" defer></script>
+</body>
+</html>
